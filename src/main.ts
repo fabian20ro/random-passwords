@@ -54,7 +54,7 @@ function resetButtonState(btn: HTMLButtonElement, label: string): void {
   btn.setAttribute("aria-label", label);
 }
 
-async function copyToClipboard(text: string, btn: HTMLButtonElement, label: string, successMsg?: string): Promise<void> {
+async function copyToClipboard(text: string, btn: HTMLButtonElement, label: string, successMsg?: string, successTitle?: string): Promise<void> {
   const copied = await copyTextToClipboard(navigator.clipboard, text);
 
   if (copied) {
@@ -62,7 +62,7 @@ async function copyToClipboard(text: string, btn: HTMLButtonElement, label: stri
     btn.classList.remove("error");
     btn.classList.add("copied");
     btn.setAttribute("aria-label", COPIED_COPY_LABEL);
-    btn.title = COPIED_COPY_LABEL;
+    if (successTitle !== undefined) btn.title = successTitle;
     announceStatus(successMsg ?? `Copied ${text.length} characters to clipboard.`);
 
     scheduleButtonReset(btn, COPY_BUTTON_RESET_MS, () => {
