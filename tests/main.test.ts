@@ -119,10 +119,25 @@ it("shows a descriptive tooltip on the copy button and restores it after the res
   expect(lenSpan.title).toBe("4 characters");
   expect(lenSpan.attributes.get("aria-label")).toBe("4 characters");
   await btn.onclick?.();
+  expect(btn.title).toBe("Password copied");
   const resetCalls = vi.mocked(scheduleButtonReset).mock.calls;
   const resetFn = resetCalls[resetCalls.length - 1]![2] as unknown as () => void;
   resetFn();
   expect(btn.title).toBe("Copy password (4 characters)");
+});
+
+it("shows a success tooltip on the username copy button and restores it after the reset", async () => {
+  await import("../src/main");
+  vi.mocked(copyTextToClipboard).mockResolvedValue(true);
+  const buttons = created.filter((el) => el.className === "copy-btn");
+  const btn = buttons[1]!;
+  expect(btn.attributes.get("aria-label")).toBe("Copy username (4 characters)");
+  await btn.onclick?.();
+  expect(btn.title).toBe("Username copied");
+  const resetCalls = vi.mocked(scheduleButtonReset).mock.calls;
+  const resetFn = resetCalls[resetCalls.length - 1]![2] as unknown as () => void;
+  resetFn();
+  expect(btn.title).toBe("Copy username (4 characters)");
 });
 
 it("announces the copy success to the visible and screen-reader status", async () => {

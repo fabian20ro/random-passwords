@@ -54,7 +54,7 @@ function resetButtonState(btn: HTMLButtonElement, label: string): void {
   btn.setAttribute("aria-label", label);
 }
 
-async function copyToClipboard(text: string, btn: HTMLButtonElement, label: string, successMsg?: string): Promise<void> {
+async function copyToClipboard(text: string, btn: HTMLButtonElement, label: string, successMsg?: string, successTitle?: string): Promise<void> {
   const copied = await copyTextToClipboard(navigator.clipboard, text);
 
   if (copied) {
@@ -62,6 +62,7 @@ async function copyToClipboard(text: string, btn: HTMLButtonElement, label: stri
     btn.classList.remove("error");
     btn.classList.add("copied");
     btn.setAttribute("aria-label", COPIED_COPY_LABEL);
+    if (successTitle !== undefined) btn.title = successTitle;
     announceStatus(successMsg ?? `Copied ${text.length} characters to clipboard.`);
 
     scheduleButtonReset(btn, COPY_BUTTON_RESET_MS, () => {
@@ -84,7 +85,7 @@ async function copyToClipboard(text: string, btn: HTMLButtonElement, label: stri
 
 
 
-function renderRows(container: HTMLDivElement, values: string[], baseLabel: string = DEFAULT_COPY_LABEL, labels?: string[]): void {
+function renderRows(container: HTMLDivElement, values: string[], baseLabel: string = DEFAULT_COPY_LABEL, labels?: string[], successTitle?: string): void {
   container.innerHTML = "";
   container.setAttribute("role", "list");
 
@@ -119,7 +120,7 @@ function renderRows(container: HTMLDivElement, values: string[], baseLabel: stri
     btn.innerHTML = COPY_ICON;
     btn.setAttribute("aria-label", `${baseLabel} (${len} characters)`);
     btn.title = `${baseLabel} (${len} characters)`;
-    btn.onclick = () => copyToClipboard(value, btn, `${baseLabel} (${len} characters)`);
+    btn.onclick = () => copyToClipboard(value, btn, `${baseLabel} (${len} characters)`, undefined, successTitle);
 
     row.appendChild(lenSpan);
     row.appendChild(code);
@@ -172,8 +173,8 @@ function generate(): void {
 
     const usernames = generateUsernames(USERNAME_COUNT);
 
-    renderRows(passwordContainer, passwords, DEFAULT_COPY_LABEL, labels);
-    renderRows(usernameContainer, usernames, "Copy username");
+    renderRows(passwordContainer, passwords, DEFAULT_COPY_LABEL, labels, COPIED_COPY_LABEL);
+    renderRows(usernameContainer, usernames, "Copy username", undefined, "Username copied");
 
     lastPasswords = passwords;
     lastUsernames = usernames;
