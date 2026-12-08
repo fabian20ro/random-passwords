@@ -174,7 +174,7 @@ function generate(): void {
     const usernames = generateUsernames(USERNAME_COUNT);
 
     renderRows(passwordContainer, passwords, DEFAULT_COPY_LABEL, labels, COPIED_COPY_LABEL);
-    renderRows(usernameContainer, usernames, "Copy username");
+    renderRows(usernameContainer, usernames, "Copy username", undefined, "Username copied");
 
     lastPasswords = passwords;
     lastUsernames = usernames;
