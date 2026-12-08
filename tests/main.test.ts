@@ -119,6 +119,7 @@ it("shows a descriptive tooltip on the copy button and restores it after the res
   expect(lenSpan.title).toBe("4 characters");
   expect(lenSpan.attributes.get("aria-label")).toBe("4 characters");
   await btn.onclick?.();
+  expect(btn.title).toBe("Password copied");
   const resetCalls = vi.mocked(scheduleButtonReset).mock.calls;
   const resetFn = resetCalls[resetCalls.length - 1]![2] as unknown as () => void;
   resetFn();

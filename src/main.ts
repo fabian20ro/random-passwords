@@ -85,7 +85,7 @@ async function copyToClipboard(text: string, btn: HTMLButtonElement, label: stri
 
 
 
-function renderRows(container: HTMLDivElement, values: string[], baseLabel: string = DEFAULT_COPY_LABEL, labels?: string[]): void {
+function renderRows(container: HTMLDivElement, values: string[], baseLabel: string = DEFAULT_COPY_LABEL, labels?: string[], successTitle?: string): void {
   container.innerHTML = "";
   container.setAttribute("role", "list");
 
@@ -120,7 +120,7 @@ function renderRows(container: HTMLDivElement, values: string[], baseLabel: stri
     btn.innerHTML = COPY_ICON;
     btn.setAttribute("aria-label", `${baseLabel} (${len} characters)`);
     btn.title = `${baseLabel} (${len} characters)`;
-    btn.onclick = () => copyToClipboard(value, btn, `${baseLabel} (${len} characters)`);
+    btn.onclick = () => copyToClipboard(value, btn, `${baseLabel} (${len} characters)`, undefined, successTitle);
 
     row.appendChild(lenSpan);
     row.appendChild(code);
@@ -173,7 +173,7 @@ function generate(): void {
 
     const usernames = generateUsernames(USERNAME_COUNT);
 
-    renderRows(passwordContainer, passwords, DEFAULT_COPY_LABEL, labels);
+    renderRows(passwordContainer, passwords, DEFAULT_COPY_LABEL, labels, COPIED_COPY_LABEL);
     renderRows(usernameContainer, usernames, "Copy username");
 
     lastPasswords = passwords;
