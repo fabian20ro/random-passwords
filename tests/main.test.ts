@@ -188,6 +188,23 @@ it("announces the copy-all item count alongside the character count", async () =
     .toBe("Copied 2 items (9 characters) to clipboard.");
 });
 
+it("shows a success tooltip on the copy-all button and restores it after the reset", async () => {
+  await import("../src/main");
+  vi.mocked(copyTextToClipboard).mockResolvedValue(true);
+  const btn = elements.get("copy-all")!;
+  btn.title = "Copy all";
+  btn.fire("click");
+  await vi.waitFor(() => {
+    expect(btn.title).toBe("Copied 2 items");
+  });
+  expect(elements.get("status")!.textContent)
+    .toBe("Copied 2 items (9 characters) to clipboard.");
+  const resetCalls = vi.mocked(scheduleButtonReset).mock.calls;
+  const resetFn = resetCalls[resetCalls.length - 1]![2] as unknown as () => void;
+  resetFn();
+  expect(btn.title).toBe("Copy all");
+});
+
 it("announces copy-all failure and marks the button with the error class", async () => {
   await import("../src/main");
   vi.mocked(copyTextToClipboard).mockResolvedValue(false);
