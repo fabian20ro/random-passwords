@@ -197,7 +197,7 @@ document.getElementById("copy-all")?.addEventListener("click", () => {
   if (!btn) return;
   const all = [...lastPasswords, ...lastUsernames].join("\n");
   const itemCount = lastPasswords.length + lastUsernames.length;
-  void copyToClipboard(all, btn, COPY_ALL_LABEL, `Copied ${itemCount} items (${all.length} characters) to clipboard.`);
+  void copyToClipboard(all, btn, COPY_ALL_LABEL, `Copied ${itemCount} items (${all.length} characters) to clipboard.`, `Copied ${itemCount} items`);
 });
 for (const def of CATEGORY_DEFS) {
   const catCheckbox = document.getElementById(`cat-${def.id}`) as HTMLInputElement | null;
